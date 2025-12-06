@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUNARIS MLBB GC</title>
+
+
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap');
+
+
+
+        :root{
+
+            --main-color:#443;
+
+            --border-radius:95% 4% 97% 5%/4% 94% 3% 95%;
+
+            --border-radius-hover:4% 95% 6% 95%/95% 4% 92% 5%;
+
+            --border:.2rem solid var(--main-color);
+
+            --border-hover:.2rem dashed var(--main-color);
+
+        }
+
+
+
+        *{
+
+            font-family: 'Poppins', sans-serif;
+
+            margin:0; padding:0;
+
+            box-sizing: border-box;
+
+            outline: none; border:none;
+
+            text-decoration: none;
+
+            text-transform: capitalize;
+
+            transition: all .2s linear;
+
+        }
+
+
+
+        html{
+
+            font-size: 62.5%;
+
+            overflow-x: hidden;
+
+            scroll-padding-top: 7rem;
+
+            scroll-behavior: smooth;
+
+        }
+
+
+
+        section{
+
+            padding:2rem 9%;
+
+            /* Make sections relative for absolute positioning of background image */
+
+            position: relative;
+
+            overflow: hidden; /* Hide anything outside the section boundary */
+
+            /* 💡 FIX: Removed default background color on sections */
+
+            /* This fixes the white gap issue between sections */
+
+            background: none; 
+
+        }
+
+        
+
+        /* 💡 UPDATED CSS RULE FOR BACKGROUND IMAGES */
+
+        .bg-image {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover; /* Ensures the image covers the entire section */
+
+            z-index: -1; /* Puts the image behind the content */
+
+            /* 💡 FIX: Setting opacity higher to make the color stay, or use background-color on section */
+
+            /* For a less transparent, more visible background: */
+
+            opacity: 0.5; /* Increased from 0.2, adjust as needed */
+
+        }
+
+
+
+        .heading{
+
+            font-size: 9rem;
+
+            text-transform: uppercase;
+
+            color:transparent;
+
+            -webkit-text-stroke: .05rem var(--main-color);
+
+            letter-spacing: .2rem;
+
+            text-align: center;
+
+            pointer-events: none;
+
+            position: relative;
+
+        }
+
+        /* ... (rest of the general CSS styles remain the same) ... */
+
+
+
+        .heading span{
+
+            position: absolute;
+
+            top:50%; left:50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 100%;
+
+            color:var(--main-color);
+
+            font-size: 3rem;
+
+        }
+
+
+
+        .btn{
+
+            display: inline-block;
+
+            padding:.9rem 1.5rem;
+
+            border-radius: var(--border-radius);
+
+            color:var(--main-color);
+
+            background: none;
+
+            border:var(--border);
+
+            cursor: pointer;
+
+            margin-top: 1rem;
+
+            font-size: 1.7rem;
+
+        }
+
+
+
+        .btn:hover{
+
+            border-radius: var(--border-radius-hover);
+
+            border:var(--border-hover);
+
+        }
+
+
+
+        .header{
+
+            position: fixed;
+
+            top:0; left: 0; right: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            z-index: 1000;
+
+            background:#fff;
+
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+
+            padding:2rem 9%;
+
+        }
+
+
+
+        .header .logo{
+
+            color:var(--main-color);
+
+            font-size: 2.3rem;
+
+        }
+
+
+
+        .header .logo i{
+
+            padding-left: .5rem;
+
+        }
+
+
+
+        .header .navbar a{
+
+            margin:0 1rem;
+
+            font-size: 1.7rem;
+
+            color:var(--main-color);
+
+        }
+
+
+
+        .header .btn{
+
+            margin-top: 0;
+
+        }
+
+
+
+        #menu-btn{
+
+            font-size: 3rem;
+
+            color:var(--main-color);
+
+            cursor: pointer;
+
+            display: none;
+
+        }
+
+        
+
+        /* HOME SECTION - CSS BACKGROUND REMOVED */
+
+        .home{
+
+            min-height: 100vh;
+
+            padding-top: 12rem;
+
+            /* background: url(image/home-backg.png) no-repeat; <-- REMOVED */
+
+            /* background-position: center; <-- REMOVED */
+
+            /* background-size: cover; <-- REMOVED */
+
+        }
+
+
+
+        .home .row{
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap:1.5rem;
+
+        }
+
+
+
+        .home .row .content{
+
+            flex:1 1 42rem;
+
+        }
+
+
+
+        .home .row .image{
+
+            flex:1 1 42rem;
+
+            padding-top: 10rem;
+
+            text-align: center;
+
+        }
+
+
+
+        .home .row .image img{
+
+            height:35rem;
+
+            animation: float 4s linear infinite;
+
+        }
+
+
+
+        @keyframes float{
+
+            0%, 100%{
+
+                transform: translateY(0rem);
+
+            }
+
+            50%{
+
+                transform: translateY(-7rem);
+
+            }
+
+        }
+
+
+
+        .home .row .content h3{
+
+            font-size: 6.5rem;
+
+            color:var(--main-color);
+
+            text-transform: uppercase;
+
+        }
+
+
+
+        .home .image-slider{
+
+            text-align: center;
+
+            padding:3rem 0;
+
+        }
+
+
+
+        .home .image-slider img{
+
+            height:9rem;
+
+            margin:0 .5rem;
+
+            cursor: pointer;
+
+            margin-top: 5rem;
+
+        }
+
+
+
+        .home .image-slider img:hover{
+
+            transform: translateY(-2rem);
+
+        }
+
+
+
+        
+
+        /* The following styles related to .about .row .content are now unnecessary for an empty section but kept for completeness */
+
+        .about .row{
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap:1.5rem;
+
+        }
+
+
+
+        .about .row .image{
+
+            flex:1 1 42rem;
+
+        }
+
+
+
+        .about .row .image img{
+
+            width: 100%;
+
+            animation:aboutImage 4s linear infinite;
+
+        }
+
+
+
+        @keyframes aboutImage {
+
+            0%, 100%{
+
+                transform: scale(.9);
+
+                border-radius: var(--border-radius-hover);
+
+            }
+
+            50%{
+
+                transform: scale(.8);
+
+                border-radius: var(--border-radius);
+
+            }
+
+        }
+
+        
+
+        .about .row .content .title{
+
+            color:var(--main-color);
+
+            font-size: 3rem;
+
+            line-height: 1.8;
+
+        }
+
+
+
+        .about .row .content p{
+
+            color:var(--main-color);
+
+            font-size: 1.5rem;
+
+            line-height: 1.8;
+
+            padding:1rem 0;
+
+        }
+
+        
+
+        /* RULES SECTION - CSS BACKGROUND REMOVED */
+
+        .rules-section{
+
+            /* background: url(image/menu-backg.png) no-repeat; <-- REMOVED */
+
+            /* background-position: center; <-- REMOVED */
+
+            /* background-size: cover; <-- REMOVED */
+
+        }
+
+
+
+        .rules-section .box-container{
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap:2rem;
+
+            justify-content: center;
+
+        }
+
+
+
+        .rules-section .box-container .box{
+
+            flex:1 1 42rem;
+
+            padding:2rem;
+
+            border:var(--border);
+
+            border-radius: var(--border-radius);
+
+            display: block; 
+
+            align-items: center;
+
+            gap:1.5rem;
+
+            margin: 2rem;
+
+        }
+
+
+
+        .rules-section .box-container .box:hover{
+
+            border:var(--border-hover);
+
+            border-radius: var(--border-radius-hover);
+
+        }
+
+
+
+        .rules-section .box-container .box h3{
+
+            font-size: 2.2rem;
+
+            color:var(--main-color);
+
+            line-height: 1.8;
+
+        }
+
+
+
+        .rules-section .box-container .box p{
+
+            font-size: 1.6rem;
+
+            color:var(--main-color);
+
+            line-height: 1.8;
+
+            padding:1rem 0;
+
+        }
+
+        
+
+        /* ATTENDANCE SECTION - CSS BACKGROUND REMOVED */
+
+        .book{
+
+            /* background:url(image/book-backg.png) no-repeat; <-- REMOVED */
+
+            /* background-position: center; <-- REMOVED */
+
+            /* background-size: cover; <-- REMOVED */
+
+        }
+
+
+
+        .book form{
+
+            margin:0 auto 2rem auto;
+
+            max-width: 60rem;
+
+            border-radius: var(--border-radius-hover);
+
+            padding:3rem;
+
+            border:var(--border);
+
+            /* Ensure form content is above the background image */
+
+            position: relative; 
+
+            /* 💡 FIX: Use rgba with a defined color (e.g., white or a light shade) 
+
+            to prevent the background image from making the form text unreadable. */
+
+            background: rgba(255, 255, 255, 0.9); 
+
+        }
+
+        
+
+        /* ... (rest of the form/footer CSS styles remain the same) ... */
+
+
+
+        .book form .box{
+
+            width:100%;
+
+            padding:1rem 1.2rem;
+
+            border-radius: .5rem;
+
+            font-size: 1.6rem;
+
+            background:none;
+
+            text-transform: none;
+
+            color:var(--main-color);
+
+            border:var(--border);
+
+            margin:.7rem 0;
+
+        }
+
+        
+
+        /* Textarea specific style */
+
+        .book form textarea.box {
+
+            resize: vertical;
+
+            min-height: 10rem;
+
+        }
+
+
+
+        .book form .box:focus{
+
+            border:var(--border-hover);
+
+        }
+
+        
+
+        /* Custom Select & Checkbox Styles */
+
+        .book form select.box {
+
+            appearance: none; 
+
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="gray"><polygon points="0,0 10,0 5,10"/></svg>');
+
+            background-repeat: no-repeat;
+
+            background-position: right 1rem center;
+
+            background-size: 1rem;
+
+        }
+
+
+
+        .form-group {
+
+            margin: 1.5rem 0;
+
+            padding: 1rem 0;
+
+            border-top: var(--border);
+
+            border-bottom: var(--border);
+
+            border-radius: var(--border-radius);
+
+        }
+
+
+
+        .form-group label, .form-group p {
+
+            font-size: 1.7rem;
+
+            color: var(--main-color);
+
+            display: block;
+
+            margin-bottom: 1rem;
+
+            text-transform: none;
+
+        }
+
+
+
+        .checkbox-group {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 1.5rem;
+
+            padding: 1rem 0;
+
+        }
+
+
+
+        .checkbox-group input[type="checkbox"] {
+
+            display: none;
+
+        }
+
+
+
+        .checkbox-group label {
+
+            flex: 1 1 10rem;
+
+            padding: .8rem 1.5rem;
+
+            border: var(--border);
+
+            border-radius: var(--border-radius);
+
+            cursor: pointer;
+
+            font-size: 1.5rem;
+
+            text-align: center;
+
+            transition: all .2s linear;
+
+            text-transform: none;
+
+            margin: 0;
+
+        }
+
+
+
+        .checkbox-group input[type="checkbox"]:checked + label {
+
+            background: var(--main-color);
+
+            color: #fff;
+
+            border-radius: var(--border-radius-hover);
+
+            border: var(--border-hover);
+
+        }
+
+        
+
+        /* General Form Styling for Attendance and 10-Man Pool */
+
+        .lineup-form {
+
+            max-width: 60rem;
+
+            margin: 3rem auto;
+
+            padding: 3rem;
+
+            border: var(--border);
+
+            border-radius: var(--border-radius);
+
+            /* 💡 FIX: Ensure the form has a background for contrast over the section's background image */
+
+            background: rgba(255, 255, 255, 0.9); 
+
+            position: relative;
+
+        }
+
+        
+
+        .lineup-form h3 {
+
+            font-size: 2.5rem;
+
+            color: var(--main-color);
+
+            text-align: center;
+
+            margin-bottom: 2rem;
+
+        }
+
+        
+
+        .lineup-form .role-input {
+
+            display: flex;
+
+            align-items: center;
+
+            margin-bottom: 1.5rem;
+
+            font-size: 1.6rem;
+
+            color: var(--main-color);
+
+        }
+
+        
+
+        .lineup-form .role-input label {
+
+            width: 10rem;
+
+            font-weight: bold;
+
+        }
+
+        
+
+        .lineup-form .role-input input {
+
+            flex-grow: 1;
+
+            padding: 1rem 1.2rem;
+
+            border-radius: .5rem;
+
+            font-size: 1.6rem;
+
+            background: none;
+
+            text-transform: none;
+
+            color: var(--main-color);
+
+            border: var(--border);
+
+        }
+
+
+
+
+
+        .footer .box-container{
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr));
+
+            gap:1.5rem;
+
+        }
+
+
+
+        .footer .box-container .box h3{
+
+            font-size: 2.5rem;
+
+            padding:1rem 0;
+
+            color:var(--main-color);
+
+        }
+
+
+
+        .footer .box-container .box a{
+
+            display: block;
+
+            font-size: 1.5rem;
+
+            padding:1rem 0;
+
+            color:var(--main-color);
+
+        }
+
+
+
+        .footer .box-container .box a i{
+
+            padding-right: .5rem;
+
+        }
+
+
+
+        .footer .box-container .box a:hover i{
+
+            padding-right: 2rem;
+
+        }
+
+
+
+        .footer .credit{
+
+            text-align: center;
+
+            font-size: 2rem;
+
+            padding:2rem 1rem;
+
+            margin-top: 1rem;
+
+            color:var(--main-color);
+
+        }
+
+
+
+        .footer .credit span{
+
+            border-bottom: var(--border-hover);
+
+        }
+
+        
+        /* --- Mobile Notification/Prompt Style --- */
+        .mobile-prompt {
+            display: none; /* Hidden by default */
+            background-color: #ffcc00; /* Yellow background for attention */
+            color: var(--main-color);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius-hover);
+            font-size: 1.6rem;
+            text-align: center;
+            border: var(--border-hover);
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+        }
+
+        .mobile-prompt strong {
+            font-weight: 600;
+        }
+
+
+        /* media queries */
+
+        @media(max-width:991px){
+
+            html{ font-size: 55%; }
+
+            .header{ padding:2rem; }
+
+            section{ padding:2rem; }
+
+        }
+
+
+
+        @media(max-width:768px){
+
+            .heading{ font-size: 6rem; }
+
+            .heading span{ font-size: 2.3rem; }
+
+            #menu-btn{ display: initial; }
+
+            #menu-btn.fa-times{ transform:rotate(180deg); }
+
+            .header .navbar{
+
+                position: absolute;
+
+                top:99%; left:0; right:0;
+
+                background:#fff;
+
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+
+            }
+
+            .header .navbar.active{
+
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+
+            }
+
+            .header .navbar a{
+
+                display: block;
+
+                font-size: 2.2rem;
+
+                margin:0;
+
+                padding:1.5rem 2rem;
+
+            }
+
+            .home{ text-align: center; }
+
+            .home .row .content h3{ font-size: 4rem; }
+
+            .menu .box-container .box{ margin-left: 0; margin-top: 3rem; flex-flow: column; text-align: center;}
+
+            .menu .box-container .box img{ margin-left: 0; margin-top: -6rem; }
+
+            .ten-man-grid { grid-template-columns: 1fr; }
+
+        }
+
+
+
+        @media(max-width:450px){
+
+            html{ font-size: 50%; }
+
+            .home .row .image img{ height: auto; width: 100%; }
+
+            .checkbox-group label { flex: 1 1 45%; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    
+
+<header class="header">
+
+    <div id="menu-btn" class="fas fa-bars"></div>
+
+    <a href="#" class="logo"> LUNARIS MLBB GC <i class="fas fa-gamepad"></i> </a>
+
+    <nav class="navbar">
+
+        <a href="#home">home</a>
+
+    
+
+        <a href="#book">attendance</a>
+
+        <a href="#pool">10-man pool</a>
+
+        <a href="#rules">rules</a>
+
+    </nav>
+
+    <a href="#book" class="btn">Mark Attendance</a>
+
+</header>
+
+
+
+---
+
+
+
+<section class="home" id="home">
+
+    <img class="bg-image" src="https://image2url.com/images/1765044465445-12792731-1d25-494f-802e-f851bd9cba85.jpg" alt="Home Background">
+
+
+
+    <div class="row">
+
+        <div class="content">
+
+            <h3> Mobile Legends </h3>
+
+            <h1><i>Gaming Community</i></h1>
+
+            <br><br><br><br>
+
+            <a href="#book" class="btn">Mark Attendance</a>
+
+        </div>
+
+
+
+        <div class="image">
+
+            <img src="https://image2url.com/images/1765043423936-a5fcb297-2779-4da0-81d5-abc045e76f4d.jpg" class="main-home-image" alt="MLBB Hero">
+
+        </div>
+
+    </div>
+
+
+
+    <div class="image-slider">
+
+        <img src="https://image2url.com/images/1765043423936-a5fcb297-2779-4da0-81d5-abc045e76f4d.jpg" alt="">
+
+        <img src="https://image2url.com/images/1765043600413-e86a29b1-e642-4c9d-a070-8221de817072.jpg" alt="">
+
+        <img src="https://image2url.com/images/1765043752730-3c53e34a-2050-4e17-9bce-51a4f94b45d4.jfif" alt="">
+
+        <img src="https://image2url.com/images/1765043831467-9d82dac6-0c25-43ef-ba48-dd1f0e0ac4f1.jpg" alt="">
+
+    </div>
+
+</section>
+
+
+
+---
+
+
+
+<section class="about" id="about">
+
+
+
+</section>
+
+
+
+
+
+<section class="book" id="book">
+
+    <img class="bg-image" src="https://image2url.com/images/1765044010840-91334ee5-cb40-4ae0-a2e4-ba8a7aca3e95.jpg" alt="Attendance Background">
+
+
+
+    <h1 class="heading"> attendance check </h1>
+
+
+
+    <div class="lineup-form" style="margin-bottom: 3rem;">
+
+        <h3 style="margin-top: 0;">Team Communication</h3>
+
+        <a href="YOUR_MESSENGER_GROUP_LINK_HERE" target="_blank" class="btn" style="background-color: #0078FF; color: white; border-color: #0078FF; display: block; text-align: center;"><i class="fab fa-facebook-messenger"></i> Join Team Messenger Group</a>
+
+        <p style="font-size: 1.5rem; color: var(--main-color); margin-top: 1rem; text-transform: none; text-align: center;">Click the button above to automatically join the team's official Messenger Group Chat.</p>
+
+    </div>
+
+    
+
+    <form id="attendanceForm">
+
+        <div class="mobile-prompt" id="attendance-mobile-prompt">
+            <strong>💡 Tip for Mobile Users:</strong> WAG ULIT ULITIN MAG FILL UP, ONCE NA MAKAPAGFILL UP NA AT NAWALA YUNG NAFILL-UP ITS MEAN OKS NA YON!!
+        </div>
+
+        <h3>1. Submit Attendance & Role Preference</h3>
+
+        <input type="text" name="player_name" placeholder="Enter Your Real Name" class="box" required>
+
+        <input type="text" name="ign" placeholder="Enter Your MLBB IGN (In-Game Name)" class="box" required>
+
+        <input type="text" name="attendance" placeholder="Type 'PRESENT' to confirm attendance" class="box" required>
+
+
+
+        <div class="form-group">
+
+            <label for="primary_role">Select Your **Primary Role** (Strictly One):</label>
+
+            <select name="primary_role" id="primary_role" class="box" required>
+
+                <option value="" disabled selected>-- Select One Primary Role --</option>
+
+                <option value="EXP_Lane">EXP Lane</option>
+
+                <option value="Gold_Lane">Gold Lane</option>
+
+                <option value="Mid_Lane">Mid Lane</option>
+
+                <option value="Jungle">Jungle</option>
+
+                <option value="Roamer">Roamer</option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="form-group">
+
+            <p>Select Your **Secondary/Multi-Role** Options (Check All That Apply):</p>
+
+            <div class="checkbox-group">
+
+                <input type="checkbox" id="role_exp" name="multi_role" value="EXP_Lane">
+
+                <label for="role_exp">EXP Lane</label>
+
+                <input type="checkbox" id="role_gold" name="multi_role" value="Gold_Lane">
+
+                <label for="role_gold">Gold Lane</label>
+
+                <input type="checkbox" id="role_mid" name="multi_role" value="Mid_Lane">
+
+                <label for="role_mid">Mid Lane</label>
+
+                <input type="checkbox" id="role_jungle" name="multi_role" value="Jungle">
+
+                <label for="role_jungle">Jungle</label>
+
+                <input type="checkbox" id="role_roamer" name="multi_role" value="Roamer">
+
+                <label for="role_roamer">Roamer</label>
+
+            </div>
+
+        </div>
+
+        
+
+        <textarea name="message" placeholder="Add any notes or specific messages here (e.g., late arrival, quick notes to captain)" class="box"></textarea>
+
+        <input type="submit" value="Mark Attendance" class="btn">
+
+    </form>
+
+</section>
+
+
+
+---
+
+<section class="rules-section" id="pool" style="padding-top: 5rem;">
+
+    <img class="bg-image" src="https://image2url.com/images/1765044010840-91334ee5-cb40-4ae0-a2e4-ba8a7aca3e95.jpg" alt="Pool Background">
+
+
+
+    <h1 class="heading"> 10-man role pool </h1>
+
+    
+
+    <form id="tenManPoolForm" class="lineup-form">
+
+        <div class="mobile-prompt" id="pool-mobile-prompt">
+            <strong>💡 Tip for Mobile Users:</strong> For easier form filling, consider rotating your phone to landscape mode!
+        </div>
+
+        <h3>2. Register Your Role for Scrim Pool</h3>
+
+        <p style="font-size: 1.5rem; color: var(--main-color); margin-bottom: 2rem; text-align: center;">This form is for players to submit their preferred role for a 10-man scrim pool. (Only one submission per player).</p>
+
+
+
+        <input type="text" name="pool_ign" placeholder="Enter Your MLBB IGN" class="box" required>
+
+
+
+        <div class="form-group" style="border: none;">
+
+            <label for="pool_role">Select Your **Preferred Scrim Role**:</label>
+
+            <select name="pool_role" id="pool_role" class="box" required>
+
+                <option value="" disabled selected>-- Select Your Preferred Role --</option>
+
+                <option value="EXP_Lane">EXP Lane</option>
+
+                <option value="Gold_Lane">Gold Lane</option>
+
+                <option value="Mid_Lane">Mid Lane</option>
+
+                <option value="Jungle">Jungle</option>
+
+                <option value="Roamer">Roamer</option>
+
+            </select>
+
+        </div>
+
+        
+
+        <textarea name="pool_message" placeholder="Add any notes or specific messages related to your pool registration here" class="box"></textarea>
+
+        <input type="submit" value="Register Role in Pool" class="btn">
+
+    </form>
+
+</section>
+
+
+
+---
+
+
+
+<section class="rules-section" id="rules">
+
+    <img class="bg-image" src="https://image2url.com/images/1765043600413-e86a29b1-e642-4c9d-a070-8221de817072.jpg" alt="Rules Background">
+
+
+
+    <h1 class="heading"> rules & regulations </h1>
+
+
+
+    <div class="box-container">
+
+        <div class="box">
+
+            <h3>Punctuality & Attendance</h3>
+
+            <p>1. Players must mark their attendance using the form **15 minutes** before scheduled practice/scrims. </p>
+
+            <p>2. A 'PRESENT' confirmation is required. Failure to attend without prior notice (2 hours) will result in a warning.</p>
+
+        </div>
+
+
+
+        <div class="box">
+
+            <h3>In-Game Conduct</h3>
+
+            <p>1. **No toxicity.** Maintain positive communication and respect within the team and towards opponents.</p>
+
+            <p>2. Decisions made by the captain/coach during the draft or match must be followed immediately.</p>
+
+        </div>
+
+
+
+        <div class="box">
+
+            <h3>Role & Hero Mastery</h3>
+
+            <p>1. Players must commit to mastering their **Primary Role** heroes (at least 5 meta heroes).</p>
+
+            <p>2. Multi-role proficiency is encouraged but secondary to the primary commitment.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+---
+
+
+
+<section class="footer">
+
+<center>
+
+    <div class="icons-container">
+
+        <div class="icons">
+
+
+
+            <img src="image/home-image-2.png" alt="MLBB Logo" width="100" height="100">
+
+        </div>
+
+    </div>
+
+
+
+    
+
+<script src="https://unpkg.com/swiper@7/swiper-bundle.min.js"></script>
+
+<script>
+    let menu = document.querySelector('#menu-btn');
+    let navbar = document.querySelector('.navbar');
+
+    if(menu){
+        menu.onclick = () =>{
+            menu.classList.toggle('fa-times');
+            navbar.classList.toggle('active');
+        }
+    }
+
+    window.onscroll = () =>{
+        if(menu) menu.classList.remove('fa-times');
+        if(navbar) navbar.classList.remove('active');
+    };
+
+    document.querySelectorAll('.image-slider img').forEach(images =>{
+        images.onclick = () =>{
+            var src = images.getAttribute('src');
+            document.querySelector('.main-home-image').src = src;
+        };
+    });
+
+    // --- MOBILE PROMPT FUNCTIONALITY ---
+    function checkMobileAndShowPrompt() {
+        const mobileWidthThreshold = 768; 
+        const isMobile = window.innerWidth <= mobileWidthThreshold;
+        
+        const attendancePrompt = document.getElementById('attendance-mobile-prompt');
+        const poolPrompt = document.getElementById('pool-mobile-prompt');
+
+        if (attendancePrompt) {
+            attendancePrompt.style.display = isMobile ? 'block' : 'none';
+        }
+
+        if (poolPrompt) {
+            poolPrompt.style.display = isMobile ? 'block' : 'none';
+        }
+    }
+
+    // --- LOCAL STORAGE AUTOSAVE FUNCTIONALITY ---
+
+    /**
+     * Saves form data to localStorage.
+     * @param {string} formId The ID of the form element.
+     */
+    function saveFormData(formId) {
+        if (typeof(Storage) !== "undefined") {
+            const form = document.getElementById(formId);
+            if (!form) return;
+
+            const data = {};
+            const elements = form.querySelectorAll('input, select, textarea');
+
+            elements.forEach(element => {
+                if (element.name) {
+                    if (element.type === 'checkbox') {
+                        // Handle checkboxes (save state as boolean or an array of checked values)
+                        if (element.name === 'multi_role') {
+                            if (!data[element.name]) data[element.name] = [];
+                            if (element.checked) {
+                                data[element.name].push(element.value);
+                            }
+                        } else {
+                            data[element.name] = element.checked;
+                        }
+                    } else {
+                        data[element.name] = element.value;
+                    }
+                }
+            });
+            localStorage.setItem(formId, JSON.stringify(data));
+        }
+    }
+
+    /**
+     * Loads form data from localStorage and populates the form.
+     * @param {string} formId The ID of the form element.
+     */
+    function loadFormData(formId) {
+        if (typeof(Storage) !== "undefined") {
+            const storedData = localStorage.getItem(formId);
+            if (!storedData) return;
+            
+            const data = JSON.parse(storedData);
+            const form = document.getElementById(formId);
+            if (!form) return;
+
+            for (const name in data) {
+                const elements = form.querySelectorAll(`[name="${name}"]`);
+
+                elements.forEach(element => {
+                    const value = data[name];
+                    if (element.type === 'checkbox') {
+                        if (name === 'multi_role') {
+                             // Checkboxes: Check the box if its value is in the stored array
+                            element.checked = Array.isArray(value) && value.includes(element.value);
+                        } else {
+                            // Single checkbox: Set checked state based on stored boolean
+                            element.checked = value;
+                        }
+                    } else {
+                        // Text, Select, Textarea: Set the value
+                        element.value = value;
+                    }
+                });
+            }
+        }
+    }
+    
+    // --- Initialize Forms on Load ---
+    window.onload = function() {
+        checkMobileAndShowPrompt();
+        loadFormData('attendanceForm');
+        loadFormData('tenManPoolForm');
+
+        // Add event listeners to save data on input/change
+        const attendanceForm = document.getElementById('attendanceForm');
+        if (attendanceForm) {
+            attendanceForm.addEventListener('input', () => saveFormData('attendanceForm'));
+            attendanceForm.addEventListener('change', () => saveFormData('attendanceForm'));
+        }
+
+        const tenManPoolForm = document.getElementById('tenManPoolForm');
+        if (tenManPoolForm) {
+            tenManPoolForm.addEventListener('input', () => saveFormData('tenManPoolForm'));
+            tenManPoolForm.addEventListener('change', () => saveFormData('tenManPoolForm'));
+        }
+    };
+
+    window.onresize = checkMobileAndShowPrompt;
+    
+</script>
+
+<script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script type="text/javascript">
+    
+    // --- YOUR EMBEDDED EMAILJS CREDENTIALS ---
+    const SERVICE_ID = 'service_en7iucv'; 
+    const TEMPLATE_ID = 'template_759m4e5'; 
+
+    (function(){
+        emailjs.init("5K2FIhJHJyudPZS1y");
+    })();
+
+    // --- 1. Attendance Form Submission ---
+    document.getElementById('attendanceForm').addEventListener('submit', function(event) {
+        event.preventDefault(); 
+        const formElement = this;
+        
+        emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formElement)
+            .then(function() {
+                alert('✅ Attendance marked successfully! The details have been sent to your Gmail.');
+                formElement.reset();
+                // Clear Local Storage Data upon successful submission
+                if (typeof(Storage) !== "undefined") {
+                     localStorage.removeItem('attendanceForm');
+                }
+            }, function(error) {
+                console.error('EmailJS FAILED TO SEND ATTENDANCE:', error);
+                alert('❌ ERROR: Attendance failed. Please check your console (F12) for details. Your saved data remains in place.');
+            });
+    });
+    
+    // --- 2. 10-Man Player Pool Form Submission ---
+    document.getElementById('tenManPoolForm').addEventListener('submit', function(event) {
+        event.preventDefault(); 
+        const formElement = this;
+        
+        emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formElement)
+            .then(function() {
+                alert('✅ Role registered successfully! The details have been sent to your Gmail.');
+                formElement.reset();
+                // Clear Local Storage Data upon successful submission
+                if (typeof(Storage) !== "undefined") {
+                     localStorage.removeItem('tenManPoolForm');
+                }
+            }, function(error) {
+                console.error('EmailJS FAILED TO SEND 10-MAN POOL:', error);
+                alert('❌ ERROR: Role registration failed. Please check your console (F12) for details. Your saved data remains in place.');
+            });
+    });
+</script>
+
+</body>
+
+</html>
